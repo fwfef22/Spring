@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista osób</title>
+</head>
+<body>
+    <h1>Lista osób</h1>
+
+    <ul>
+        <li th:each="person, iterStat : ${people}">
+            <a th:href="@{/people/{index}(index=${iterStat.index})}"
+               th:text="${person.firstName} + ' ' + ${person.familyName}">
+                Jan Kowalski
+            </a>
+        </li>
+    </ul>
+    
+</body>
+</html>
